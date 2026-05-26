@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switch - Día de la semana</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: #111;
+    }
+
+    label {
+      font-size: 14px;
+      color: #666;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #888;
+    }
+
+    button.evaluar {
+      padding: 8px 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button.evaluar:hover { background: #f0f0f0; }
+
+    .dias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.75rem;
+    }
+
+    .dia-btn {
+      font-size: 13px;
+      padding: 4px 14px;
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .dia-btn:hover { background: #f0f0f0; }
+
+    .resultado {
+      display: none;
+      background: #f9f9f9;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .resultado .label-console {
+      font-size: 12px;
+      color: #aaa;
+      font-family: monospace;
+      margin-bottom: 4px;
+    }
+
+    .resultado .mensaje {
+      font-size: 20px;
+      font-weight: 500;
+      color: #111;
+    }
+
+    .resultado .dia-label {
+      font-size: 13px;
+      color: #888;
+      font-family: monospace;
+      margin-top: 6px;
+    }
+
+    .error {
+      display: none;
+      background: #fff0f0;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 14px;
+      color: #b91c1c;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Switch — Día de la semana</h1>
+
+    <label>Selecciona o escribe un día:</label>
+
+    <div class="input-row">
+      <input type="text" id="input-dia" placeholder="ej: lunes" />
+      <button class="evaluar" onclick="evaluar()">Evaluar</button>
+    </div>
+
+    <div class="dias">
+      <!-- Botones rápidos para seleccionar un día sin tener que escribirlo -->
+      <button class="dia-btn" onclick="setDia('lunes')">lunes</button>
+      <button class="dia-btn" onclick="setDia('martes')">martes</button>
+      <button class="dia-btn" onclick="setDia('miercoles')">miercoles</button>
+      <button class="dia-btn" onclick="setDia('jueves')">jueves</button>
+      <button class="dia-btn" onclick="setDia('viernes')">viernes</button>
+      <button class="dia-btn" onclick="setDia('sabado')">sabado</button>
+      <button class="dia-btn" onclick="setDia('domingo')">domingo</button>
+    </div>
+
+    <!-- Contenedor donde se muestra el resultado de la evaluación -->
+    <div class="resultado" id="resultado">
+      <p class="label-console">console.log()</p>
+      <p class="mensaje" id="mensaje"></p>
+      <p class="dia-label" id="dia-label"></p>
+    </div>
+
+    <!-- Mensaje de error cuando no se ingresa ningún día -->
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    // Asigna el día seleccionado al campo de texto y ejecuta la evaluación
+    function setDia(dia) {
+      document.getElementById('input-dia').value = dia;
+      evaluar();
+    }
+
+    // Lee el valor ingresado, decide el mensaje según el día y muestra el resultado
+    function evaluar() {
+      const dia = document.getElementById('input-dia').value.trim().toLowerCase();
+      const resultado = document.getElementById('resultado');
+      const error = document.getElementById('error');
+
+      // Oculta mensajes previos antes de procesar uno nuevo
+      error.style.display = 'none';
+      resultado.style.display = 'none';
+
+      if (!dia) {
+        // Si no hay texto, muestra un error y sale de la función
+        error.textContent = 'Escribe o selecciona un día primero.';
+        error.style.display = 'block';
+        return;
+      }
+
+      let mensaje;
+      switch (dia) {
+        case "lunes":
+          // Caso específico para lunes
+          mensaje = "Inicio de semana";
+          break;
+        case "viernes":
+          // Caso específico para viernes
+          mensaje = "¡Casi fin de semana!";
+          break;
+        case "sabado":
+        case "domingo":
+          // Ambos sábados y domingos comparten el mismo mensaje
+          mensaje = "¡Fin de semana!";
+          break;
+        default:
+          // Todos los demás días son días de trabajo
+          mensaje = "Día de trabajo";
+      }
+
+      // Muestra el mensaje resultante y el valor del día evaluado
+      document.getElementById('mensaje').textContent = mensaje;
+      document.getElementById('dia-label').textContent = `dia = "${dia}"`;
+      resultado.style.display = 'block';
+    }
+
+    document.getElementById('input-dia').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') evaluar();
+    });
+  </script>
+
+</body>
+</html>
